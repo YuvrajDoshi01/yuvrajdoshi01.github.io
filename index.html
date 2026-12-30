@@ -3,23 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yuvraj Doshi</title>
+  <title>Yuvraj Doshi — Math Finance, ML &amp; Database Research</title>
+  <meta
+    name="description"
+    content="Yuvraj Doshi — Financial Mathematics grad student at NC State researching arbitrage-free option pricing, task-aware LLM routing, and scalable columnar storage. Open to Summer/Fall 2027 internships and Jan 2028 full-time roles."
+  />
+  <meta property="og:title" content="Yuvraj Doshi" />
+  <meta
+    property="og:description"
+    content="Research in mathematical finance, efficient LLM systems, and database indexing. Summer/Fall 2027 internships · Full-time Jan 2028."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yuvrajdoshi01.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Yuvraj Doshi" />
+  <meta
+    name="twitter:description"
+    content="Math finance, ML efficiency, and database research. Summer/Fall 2027 internships · Full-time Jan 2028."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23100f0f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d97a54'/%3E%3C/svg%3E"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
+  <script>document.documentElement.classList.add("js");</script>
   <style>
     :root {
-      --bg: #100f0f;
-      --surface: rgba(24, 22, 22, 0.72);
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #ece8e1;
-      --muted: #9e978f;
-      --dim: #666059;
+      --bg: #0e0d0c;
+      --surface: rgba(255, 255, 255, 0.024);
+      --surface-active: rgba(255, 255, 255, 0.036);
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-accent: rgba(217, 122, 84, 0.42);
+      --text: #efebe4;
+      --text-soft: #d5cfc6;
+      --muted: #9d958c;
+      --dim: #6e675f;
       --accent: #d97a54;
-      --accent-soft: rgba(217, 122, 84, 0.14);
+      --accent-bright: #e68c67;
+      --accent-soft: rgba(217, 122, 84, 0.13);
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -37,19 +65,32 @@
 
     body {
       background:
-        radial-gradient(600px circle at 78% 45%, rgba(217, 122, 84, 0.06), transparent 65%),
+        radial-gradient(760px circle at 76% 42%, rgba(217, 122, 84, 0.075), transparent 62%),
+        radial-gradient(520px circle at 12% 8%, rgba(239, 235, 228, 0.03), transparent 55%),
         var(--bg);
       color: var(--text);
       font-family: var(--sans);
       font-size: 14.5px;
-      line-height: 1.65;
+      line-height: 1.64;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       overflow-x: hidden;
+    }
+
+    /* Subtle editorial grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .layout {
       display: grid;
-      grid-template-columns: minmax(0, 620px) 1fr;
+      grid-template-columns: minmax(0, 610px) 1fr;
       min-height: 100vh;
       max-width: 1380px;
       margin: 0 auto;
@@ -57,45 +98,77 @@
 
     /* Left column */
     .content {
-      padding: 72px 48px 112px 56px;
+      padding: 68px 44px 124px 56px;
     }
 
-    .reveal {
+    html.js .reveal {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+      transform: translateY(12px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
 
-    .reveal.visible {
+    html.js .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
     h1 {
-      font-size: 28px;
+      font-size: 32px;
       font-weight: 600;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      border: 1px solid rgba(217, 122, 84, 0.32);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(217, 122, 84, 0.85);
     }
 
     .lead {
-      color: #d6d1c9;
-      margin-bottom: 14px;
+      color: var(--text-soft);
+      font-size: 15px;
+      line-height: 1.66;
+      margin-bottom: 12px;
+    }
+
+    .lead strong {
+      color: var(--text);
+      font-weight: 500;
     }
 
     .sublead {
       color: var(--muted);
-      font-style: italic;
-      margin-bottom: 24px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      margin-bottom: 22px;
     }
 
     .links {
       display: flex;
       flex-wrap: wrap;
       gap: 20px;
-      margin-bottom: 56px;
+      margin-bottom: 20px;
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 12.2px;
     }
 
     .links a {
@@ -103,7 +176,7 @@
       text-decoration: none;
       position: relative;
       padding-bottom: 3px;
-      transition: color 0.25s var(--ease);
+      transition: color 0.22s var(--ease);
     }
 
     .links a::after {
@@ -113,8 +186,8 @@
       right: 0;
       bottom: 0;
       height: 1px;
-      background: var(--border);
-      transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+      background: var(--border-strong);
+      transition: background 0.22s var(--ease), transform 0.22s var(--ease);
       transform-origin: left;
     }
 
@@ -124,46 +197,76 @@
 
     .links a:hover::after {
       background: var(--accent);
-      transform: scaleX(1.04);
+      transform: scaleX(1.06);
     }
 
-    h4 {
+    section[data-pillar] {
+      scroll-margin-top: 32px;
+    }
+
+    h2.section-label {
       font-family: var(--mono);
       font-size: 10.5px;
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-top: 48px;
-      margin-bottom: 18px;
+      margin-top: 52px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    h4::after {
+    h2.section-label::after {
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, rgba(217, 122, 84, 0.25), transparent);
+      background: linear-gradient(90deg, rgba(217, 122, 84, 0.3), transparent);
     }
 
+    /* Scannable research cards */
     .item {
-      margin-bottom: 18px;
-      padding: 12px 14px;
-      margin-left: -14px;
-      border-radius: 8px;
+      margin-bottom: 12px;
+      padding: 13px 15px;
+      margin-left: -15px;
+      border-radius: 10px;
       border: 1px solid transparent;
+      position: relative;
       transition:
-        background 0.28s var(--ease),
-        border-color 0.28s var(--ease),
-        transform 0.28s var(--ease);
+        background 0.24s var(--ease),
+        border-color 0.24s var(--ease),
+        transform 0.24s var(--ease);
     }
 
-    .item:hover {
-      background: rgba(255, 255, 255, 0.022);
+    .item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0;
+      transform: scaleY(0.5);
+      transition: opacity 0.24s var(--ease), transform 0.24s var(--ease);
+    }
+
+    .item:hover,
+    .item.is-focused {
+      background: var(--surface-active);
       border-color: var(--border);
-      transform: translateX(4px);
+      transform: translateX(3px);
+    }
+
+    .item.is-focused {
+      border-color: rgba(217, 122, 84, 0.26);
+    }
+
+    .item.is-focused::before {
+      opacity: 1;
+      transform: scaleY(1);
     }
 
     .item-head {
@@ -171,56 +274,228 @@
       flex-wrap: wrap;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .item-title {
       font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
       color: var(--text);
       text-decoration: none;
     }
 
     a.item-title {
-      border-bottom: 1px solid rgba(236, 232, 225, 0.22);
+      border-bottom: 1px solid rgba(239, 235, 228, 0.24);
       transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
     }
 
     a.item-title:hover {
-      color: var(--accent);
+      color: var(--accent-bright);
       border-color: var(--accent);
     }
 
     .item-meta {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--dim);
     }
 
     .item-desc {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 13.7px;
+      line-height: 1.56;
     }
 
-    .item-note {
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .chip.accent {
+      color: var(--accent-bright);
+      background: rgba(217, 122, 84, 0.09);
+      border-color: rgba(217, 122, 84, 0.26);
+    }
+
+    /* Expandable method notes */
+    details.method-notes {
+      margin-top: 8px;
+    }
+
+    details.method-notes summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--dim);
+      letter-spacing: 0.03em;
+      user-select: none;
+      transition: color 0.2s var(--ease);
+    }
+
+    details.method-notes summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.method-notes summary::after {
+      content: "→";
+      font-size: 11px;
+      transition: transform 0.22s var(--ease);
+    }
+
+    details.method-notes summary:hover,
+    details.method-notes[open] summary {
+      color: var(--accent-bright);
+    }
+
+    details.method-notes[open] summary::after {
+      transform: rotate(90deg);
+    }
+
+    .notes-body {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-left: 1px solid rgba(217, 122, 84, 0.35);
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 0 6px 6px 0;
+      font-size: 12.8px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .notes-body code {
       font-family: var(--mono);
       font-size: 11px;
-      color: var(--dim);
-      margin-top: 4px;
+      color: #d7d0c7;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 4px;
+      border-radius: 3px;
     }
 
-    code {
+    .notes-ref {
+      display: block;
+      margin-top: 6px;
       font-family: var(--mono);
-      font-size: 11.5px;
-      color: #cec7be;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 1px 5px;
+      font-size: 10.5px;
+      color: var(--dim);
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      border: 1px solid rgba(217, 122, 84, 0.3);
+      padding: 1px 6px;
       border-radius: 4px;
+    }
+
+    /* Open Source */
+    .oss-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .oss-item {
+      padding: 10px 13px;
+      margin-left: -13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      transition: background 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+
+    .oss-item:hover {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .oss-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 5px;
+      font-family: var(--mono);
+      font-size: 11.2px;
+    }
+
+    .oss-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .oss-links a:hover {
+      color: var(--accent-bright);
+      border-color: var(--accent);
+    }
+
+    /* Clean Experience list (no dates, no bullets) */
+    .exp-group-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin: 14px 0 4px;
+    }
+
+    .exp-group-label:first-of-type {
+      margin-top: 0;
+    }
+
+    .exp-list {
+      list-style: none;
+    }
+
+    .exp-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      font-size: 13.75px;
+    }
+
+    .exp-list li:last-child {
+      border-bottom: none;
+    }
+
+    .exp-role {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .exp-org {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11.8px;
     }
 
     .plain-p {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.65;
     }
 
@@ -229,7 +504,7 @@
       font-weight: 600;
     }
 
-    /* Right sticky visual panel */
+    /* Right sticky unified canvas instrument */
     .visual-pane {
       position: sticky;
       top: 0;
@@ -238,19 +513,75 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 40px 48px 40px 24px;
+      padding: 36px 48px 56px 24px;
+    }
+
+    .instrument {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .instrument-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      padding: 0 2px;
+    }
+
+    .instrument-header .hint {
+      color: var(--accent-bright);
+      white-space: nowrap;
     }
 
     .canvas-wrap {
       width: 100%;
-      max-width: 470px;
       aspect-ratio: 1 / 1;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 14px;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.018), transparent 72%);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(217, 122, 84, 0.045), transparent 65%),
+        rgba(14, 13, 12, 0.72);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    /* Subtle instrument corner ticks */
+    .canvas-wrap::before,
+    .canvas-wrap::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      border-color: rgba(217, 122, 84, 0.35);
+      border-style: solid;
+      z-index: 2;
+    }
+
+    .canvas-wrap::before {
+      top: 10px;
+      left: 10px;
+      border-width: 1px 0 0 1px;
+      border-radius: 3px 0 0 0;
+    }
+
+    .canvas-wrap::after {
+      bottom: 10px;
+      right: 10px;
+      border-width: 0 1px 1px 0;
+      border-radius: 0 0 3px 0;
     }
 
     canvas {
@@ -259,45 +590,24 @@
       display: block;
       cursor: crosshair;
       touch-action: none;
-      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
     }
 
-    canvas.switching {
-      opacity: 0;
-      transform: scale(0.985);
-    }
-
-    .caption {
-      width: 100%;
-      max-width: 470px;
-      margin-top: 14px;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--dim);
+    .controls-stack {
       display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .caption .hint {
-      color: rgba(217, 122, 84, 0.8);
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
     }
 
     .switcher {
-      position: fixed;
-      right: 28px;
-      bottom: 24px;
       display: inline-flex;
-      gap: 4px;
-      padding: 5px;
-      background: rgba(20, 19, 19, 0.82);
+      gap: 3px;
+      padding: 4px;
+      background: rgba(20, 18, 17, 0.88);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       backdrop-filter: blur(12px);
-      z-index: 10;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
     .switcher button {
@@ -306,46 +616,101 @@
       border: 1px solid transparent;
       color: var(--muted);
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
       padding: 6px 12px;
-      border-radius: 5px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: all 0.22s var(--ease);
+      transition: all 0.2s var(--ease);
     }
 
     .switcher button:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.045);
     }
 
     .switcher button.active {
-      color: var(--accent);
+      color: var(--accent-bright);
       background: var(--accent-soft);
-      border-color: rgba(217, 122, 84, 0.45);
+      border-color: var(--border-accent);
     }
 
-    @media (max-width: 960px) {
+    /* Clickable sub-view tabs */
+    .sub-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .sub-tabs button {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .sub-tabs button:hover {
+      color: var(--text-soft);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .sub-tabs button.active {
+      color: var(--text);
+      background: rgba(217, 122, 84, 0.16);
+      border-color: rgba(217, 122, 84, 0.5);
+    }
+
+    .sub-caption {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--dim);
+      text-align: center;
+      line-height: 1.5;
+      min-height: 16px;
+    }
+
+    @media (max-width: 980px) {
       .layout {
         grid-template-columns: 1fr;
       }
 
       .content {
-        padding: 40px 24px 36px;
+        padding: 40px 22px 24px;
       }
 
       .visual-pane {
         position: relative;
         height: auto;
-        padding: 16px 24px 96px;
+        padding: 8px 22px 64px;
       }
 
-      .canvas-wrap {
-        max-width: 360px;
+      .instrument {
+        max-width: 420px;
       }
 
-      .switcher {
-        right: 16px;
-        bottom: 16px;
+      .exp-list li {
+        flex-direction: column;
+        gap: 1px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      html.js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
       }
     }
   </style>
@@ -353,806 +718,1436 @@
 <body>
   <div class="layout">
     <main class="content">
-      <div class="reveal">
+      <header class="reveal" data-pillar="finance">
         <h1>Yuvraj Doshi</h1>
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Internships: Summer / Fall 2027 · Full-time: Jan 2028</span>
+        </div>
 
         <p class="lead">
-          I'm a Financial Mathematics grad student at NC State working on arbitrage-free option pricing,
-          shape-preserving density estimation, and low-latency market systems. I care about the whole
-          loop—from the math on paper down to cache-line alignment and vectorized execution.
+          Financial Mathematics grad student at NC State researching
+          <strong>shape-constrained pricing</strong>,
+          <strong>efficient LLM systems</strong>, and
+          <strong>scalable database indexing</strong>.
         </p>
 
         <p class="sublead">
-          Graduated from BITS Pilani (CS + Finance minor). Competing in quant trading games,
-          Codeforces (Master, 2176), and looking for Summer 2027 quant research &amp; trading roles.
+          BITS Pilani alum (CS + Finance minor). Seeking Summer &amp; Fall 2027 internships and
+          full-time roles starting January 2028 in quant research, ML systems, and data
+          infrastructure.
         </p>
 
-        <nav class="links">
+        <nav class="links" aria-label="Primary links">
           <a href="https://github.com/YuvrajDoshi01" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/yuvrajdoshi" target="_blank" rel="noopener">LinkedIn</a>
           <a href="mailto:doshiyuvraj@gmail.com">Email</a>
         </nav>
-      </div>
+      </header>
 
-      <section class="reveal">
-        <h4>RESEARCH</h4>
+      <!-- 01 MATHEMATICAL FINANCE RESEARCH -->
+      <section class="reveal" id="math-finance" data-pillar="finance">
+        <h2 class="section-label">01 · Mathematical Finance Research</h2>
 
-        <div class="item">
+        <article class="item is-focused" data-focus="ispline" data-pillar="finance">
           <div class="item-head">
             <a class="item-title" href="https://github.com/YuvrajDoshi01/ISplines" target="_blank" rel="noopener">
-              Real-Time Arbitrage-Free Option Pricing with I-Splines &amp; J-Splines
+              Two-Level I-Spline &amp; J-Spline Option Pricing
             </a>
-            <span class="item-meta">manuscript</span>
+            <span class="item-meta">manuscript · Jul 2026</span>
           </div>
           <p class="item-desc">
-            Shape-preserving I-Spline surfaces paired with minimax-optimal J-spline density estimation
-            to eliminate calendar and butterfly arbitrage across 776 SPX expiry slices.
+            Convex QP formulation for arbitrage-free call curves and risk-neutral densities across
+            SPX option chains.
           </p>
-          <p class="item-note">with Prof. Sumit Kumar (IIM Udaipur)</p>
-        </div>
+          <div class="chips">
+            <span class="chip accent">J-Splines</span>
+            <span class="chip">Convex QP</span>
+            <span class="chip">Minimax L²</span>
+            <span class="chip">Python · SciPy</span>
+          </div>
+          <details class="method-notes">
+            <summary>method notes</summary>
+            <div class="notes-body">
+              Built on twice-integrated M-splines (J-splines) so monotonicity and convexity reduce to
+              coefficient non-negativity plus one linear inequality. Evaluated across
+              <strong>776 SPX expiry slices</strong> against Bernstein, B-spline, SVI, and SANOS.
+              Achieves minimax rate <code>N⁻²ˢ/(2s+1)</code> (<code>s ≥ 3</code>), <code>O(p)</code>
+              density sensitivity vs. <code>Ω(n²)</code> for Bernstein polynomials, moment
+              constraints, a Pareto-tail extension, and dual shadow prices <code>μ*</code> that flag
+              zero-mass support.
+              <span class="notes-ref">with Prof. Sumit Kumar (IIM Udaipur)</span>
+            </div>
+          </details>
+        </article>
 
-        <div class="item">
+        <article class="item" data-focus="sgt" data-pillar="finance">
+          <div class="item-head">
+            <span class="item-title">Unimodal Density Estimation &amp; SGT Modeling</span>
+            <span class="item-meta">in progress</span>
+          </div>
+          <p class="item-desc">
+            Modeling heavy-tailed log returns of top S&amp;P 500 equities with unimodal splines and
+            Skewed Generalized T distributions.
+          </p>
+          <div class="chips">
+            <span class="chip">R · splines2</span>
+            <span class="chip">sgt</span>
+            <span class="chip">heavy tails</span>
+          </div>
+          <details class="method-notes">
+            <summary>method notes</summary>
+            <div class="notes-body">
+              Combines shape-constrained unimodal density estimation with parametric SGT fits to
+              capture skewness and tail thickness missed by Gaussian baselines.
+              <span class="notes-ref">NC State University · ref: Turnbull &amp; Ghosh (2014, CSDA)</span>
+            </div>
+          </details>
+        </article>
+
+        <article class="item" data-focus="yield" data-pillar="finance">
+          <div class="item-head">
+            <span class="item-title">Treasury Yield–Coupon–Duration Rotation</span>
+            <span class="item-meta">empirical study</span>
+          </div>
+          <p class="item-desc">
+            Joint 3-axis rotation and Huber-loss cubic spline fitting for descriptive US Treasury
+            curve reconstruction.
+          </p>
+          <div class="chips">
+            <span class="chip accent">3-Axis Rotation</span>
+            <span class="chip">Huber Cubic</span>
+            <span class="chip">Python · SciPy</span>
+          </div>
+          <details class="method-notes">
+            <summary>method notes</summary>
+            <div class="notes-body">
+              Evaluated across <strong>58,637 observations</strong> (191 dates, Dec 2010–Oct 2026).
+              On the Oct 5, 2026 snapshot (353 bonds, 282/71 split), the optimized rotation cut the
+              robust Huber objective by <strong>11.41%</strong> (<code>0.1236</code> →
+              <code>0.1095</code>) and reached <strong>4.93 bp</strong> held-out yield MAE
+              (<code>7.02 bp</code> RMSE, 45.2% below the restricted rotation). Descriptive
+              reconstruction only — not yield forecasting.
+              <span class="notes-ref">Python · NumPy · SciPy · scikit-learn</span>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <!-- 02 ML RESEARCH -->
+      <section class="reveal" id="ml-research" data-pillar="ml">
+        <h2 class="section-label">02 · ML Research</h2>
+
+        <article class="item" data-focus="routing" data-pillar="ml">
           <div class="item-head">
             <a class="item-title" href="https://github.com/YuvrajDoshi01/routing-research" target="_blank" rel="noopener">
               Task-Aware LLM Routing
             </a>
-            <span class="item-meta">Python · LLM Evaluation</span>
+            <span class="item-meta">Python · Evaluation</span>
           </div>
           <p class="item-desc">
-            Reproducible routing framework with frozen evaluation locks, paired receipts,
-            and offline RouteLLM / RouterBench replays for cost–quality trade-offs.
+            Reproducible fixed-budget routing framework with frozen evaluation locks, paired model
+            receipts, and offline RouteLLM/RouterBench replays.
           </p>
-          <p class="item-note">repo: routing-research</p>
-        </div>
-
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title"><em>Unimodal Density Estimation &amp; SGT Modeling</em></span>
-            <span class="item-meta">in progress</span>
+          <div class="chips">
+            <span class="chip accent">TF-IDF Ridge</span>
+            <span class="chip">Frozen Eval</span>
+            <span class="chip">Paired Receipts</span>
+            <span class="chip">Python</span>
           </div>
-          <p class="item-desc">
-            Modeling heavy-tailed log returns of top S&amp;P 500 equities using spline-based unimodal
-            density estimation and Skewed Generalized T distributions in R (<code>splines2</code>, <code>sgt</code>).
-          </p>
-          <p class="item-note">NC State University</p>
-        </div>
-      </section>
+          <details class="method-notes">
+            <summary>method notes</summary>
+            <div class="notes-body">
+              Fits task-specific TF-IDF ridge rankers and freezes each policy's assignments before
+              evaluation. ARC-Challenge (200 held-out prompts): <strong>140/200</strong> reference
+              (1.5B), <strong>59/200</strong> alternate (0.5B), and <strong>101/200</strong> at
+              50% offload. BBEH (160 prompts): <strong>−12.25% median latency</strong> at 93.3%
+              accuracy retention.
+              <span class="notes-ref">paired receipts · bootstrap CIs · exact McNemar tests</span>
+            </div>
+          </details>
+        </article>
 
-      <section class="reveal">
-        <h4>EXPERIENCE</h4>
-
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title"><em>Intuit</em></span>
-            <span class="item-meta">SDE I · May–Jun 2026</span>
-          </div>
-          <p class="item-desc">
-            Built an LLM-driven document summarizer on the Virtual Expert Platform using Spring AI,
-            JSON schema validation, a PostgreSQL transactional outbox with Kafka relay, and a three-tier read engine.
-          </p>
-        </div>
-
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title"><em>WorldQuant BRAIN</em></span>
-            <span class="item-meta">Research Consultant · Jan–May 2026</span>
-          </div>
-          <p class="item-desc">
-            Developed multi-factor alphas combining price, volume, and sentiment signals via mean reversion
-            and momentum over a 250-trading-day track record.
-          </p>
-        </div>
-
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title"><em>Walmart Global Tech</em></span>
-            <span class="item-meta">SDE II · Jul 2025–May 2026</span>
-          </div>
-          <p class="item-desc">
-            Architected partner classification pipelines across 6.9M+ rows and 80M+ Kafka logs.
-            Previously interned building Spark/Airflow ETL pipelines processing 100TB+ daily ad telemetry.
-          </p>
-        </div>
-
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title"><em>Karna Stock Broking</em></span>
-            <span class="item-meta">Quant Researcher · Oct 2025–Feb 2026</span>
-          </div>
-          <p class="item-desc">
-            Built a vectorized Python engine for 5-min NSE ATM implied volatility across 10M+ rows,
-            cutting runtime from ~1 hour to under 30 seconds.
-          </p>
-        </div>
-
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title"><em>CRED</em></span>
-            <span class="item-meta">SDE Intern · Jun–Jul 2025</span>
-          </div>
-          <p class="item-desc">
-            Data Platform team: optimized checkout risk-profile microservices, Java fuzzy-match ticket
-            deduplication, and automated account reactivation workflows.
-          </p>
-        </div>
-      </section>
-
-      <section class="reveal">
-        <h4>PROJECTS</h4>
-
-        <div class="item">
+        <article class="item" data-focus="engine" data-pillar="ml">
           <div class="item-head">
             <a class="item-title" href="https://github.com/YuvrajDoshi01/Inference-LLM-Textual-Graphs" target="_blank" rel="noopener">
-              ENGINE (LLM + GNN Side-Tuning)
+              ENGINE: Frozen LLM + GNN Side-Tuning
             </a>
-            <span class="item-meta">Python · LLMs &amp; Textual Graphs</span>
+            <span class="item-meta">Python · Textual Graphs</span>
           </div>
           <p class="item-desc">
-            Reimplementation of ENGINE: parameter- and memory-efficient tuning of frozen LLMs on textual graphs
-            via lightweight GNN side-structures with message passing, embedding caching (12&times; faster training),
-            and patience-based dynamic early exit (up to 5&times; faster inference).
+            Memory- and compute-efficient tuning of frozen LLMs on textual graphs via a lightweight
+            tunable G-Ladder side structure.
           </p>
-        </div>
+          <div class="chips">
+            <span class="chip accent">G-Ladder</span>
+            <span class="chip">GNN Side-Tuning</span>
+            <span class="chip">Early Exit</span>
+            <span class="chip">Python</span>
+          </div>
+          <details class="method-notes">
+            <summary>method notes</summary>
+            <div class="notes-body">
+              Reimplementation adding GNN message-passing side-ladders alongside frozen LLM layers.
+              Precomputing and caching node embeddings delivers <strong>12× faster training</strong>;
+              patience-based dynamic early exit delivers up to <strong>5× faster inference</strong>.
+              <span class="notes-ref">ref: Zhu et al. (2024, arXiv:2401.15569v2)</span>
+            </div>
+          </details>
+        </article>
+      </section>
 
-        <div class="item">
+      <!-- 03 DATABASE RESEARCH -->
+      <section class="reveal" id="db-research" data-pillar="db">
+        <h2 class="section-label">03 · Database Research</h2>
+
+        <article class="item" data-focus="clickhouse" data-pillar="db">
           <div class="item-head">
-            <span class="item-title"><em>US 10Y Yield Curve Reconstruction</em></span>
-            <span class="item-meta">Python · Optimization</span>
+            <span class="item-title">High-Speed IP Flow Storage, Querying &amp; Scaling</span>
+            <span class="item-meta">sponsored research · BITS Pilani</span>
           </div>
           <p class="item-desc">
-            3D-to-2D dimensionality reduction paired with Huber-loss unit quaternion alignment
-            to reconstruct historical US 10-year Treasury yield curves (2000–2026).
+            Evaluated columnar vs. row/search engines for high-rate <code>nProbe</code> ingestion,
+            then benchmarked vertical, sharded, and hybrid ClickHouse scaling.
           </p>
-        </div>
+          <div class="chips">
+            <span class="chip accent">ClickHouse</span>
+            <span class="chip">ZooKeeper</span>
+            <span class="chip">Sharding</span>
+            <span class="chip">nProbe</span>
+          </div>
+          <details class="method-notes">
+            <summary>method notes</summary>
+            <div class="notes-body">
+              Sharded two-node clusters excelled at large-scale inserts and analytical scans
+              (<strong>~40% faster at 600M rows</strong>), while single-node vertical scaling
+              remained faster on smaller datasets and join-heavy workloads due to inter-node
+              communication overhead.
+              <span class="notes-ref">ClickHouse · ZooKeeper · nProbe</span>
+            </div>
+          </details>
+        </article>
 
-        <div class="item">
+        <article class="item" data-focus="hilbert" data-pillar="db">
           <div class="item-head">
-            <a class="item-title" href="https://github.com/YuvrajDoshi01/Time-Series-Wheat-Futures" target="_blank" rel="noopener">
-              Time-Series Wheat Futures
+            <a class="item-title" href="https://github.com/YuvrajDoshi01/Hilbert-R-Tree" target="_blank" rel="noopener">
+              Hilbert R-Tree Spatial Index
             </a>
-            <span class="item-meta">Econometrics · Python</span>
+            <span class="item-meta">C · Spatial Indexing</span>
           </div>
           <p class="item-desc">
-            Box-Cox transformations, seasonal differencing, and transfer function modeling of monthly
-            US wheat prices and flour milling production (1989–2026).
+            Dynamic R-tree using <code>2D-c</code> Hilbert ordering and LHV tracking to enable
+            deferred sibling splitting and tighter bounding boxes.
           </p>
+          <div class="chips">
+            <span class="chip accent">2-to-3 deferred split</span>
+            <span class="chip">2D-c ordering</span>
+            <span class="chip">C</span>
+          </div>
+          <details class="method-notes">
+            <summary>method notes</summary>
+            <div class="notes-body">
+              Orders data rectangles by the Hilbert value of their centers so cooperating sibling
+              nodes can redistribute entries before splitting, increasing space utilization and
+              pruning range queries (up to 28% savings over R*-trees in the reference study).
+              <span class="notes-ref">ref: Kamel &amp; Faloutsos (1994)</span>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <!-- OPEN SOURCE -->
+      <section class="reveal" id="open-source">
+        <h2 class="section-label">Open Source</h2>
+
+        <div class="oss-list">
+          <div class="oss-item" data-prs="statsmodels/statsmodels#12638">
+            <div class="item-head">
+              <span class="item-title">statsmodels</span>
+              <span class="badge" data-pr-badge>open PR</span>
+            </div>
+            <p class="item-desc">
+              Clamp tiny negative <code>var_pred_mean</code> values to zero in
+              <code>PredictionResults.se_mean</code>.
+            </p>
+            <div class="oss-links">
+              <a href="https://github.com/statsmodels/statsmodels/pull/12638" target="_blank" rel="noopener">
+                #12638
+              </a>
+            </div>
+          </div>
+
+          <div class="oss-item" data-prs="ClickHouse/ClickHouse#147874,ClickHouse/ClickHouse#147866">
+            <div class="item-head">
+              <span class="item-title">ClickHouse</span>
+              <span class="badge" data-pr-badge>open PRs</span>
+            </div>
+            <p class="item-desc">
+              Test discovery and argument cleanup in <code>test_statement_generators.py</code>.
+            </p>
+            <div class="oss-links">
+              <a href="https://github.com/ClickHouse/ClickHouse/pull/147874" target="_blank" rel="noopener">
+                #147874
+              </a>
+              <a href="https://github.com/ClickHouse/ClickHouse/pull/147866" target="_blank" rel="noopener">
+                #147866
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="reveal">
-        <h4>SYSTEMS &amp; COMPETITIONS</h4>
-        <p class="plain-p">
-          <strong>IMC Prosperity 4</strong> (Global Rank 35, Apr 2026) ·
-          <strong>Codeforces</strong> Master (peak 2176, 1,000+ problems solved) ·
-          <strong>Jump Trading Probability Cup</strong> (solo Brier-score calibration).
-          Day-to-day stack: Java, Python, R, SQL, Spark, Kafka, and enough C/C++ to keep latency honest.
-        </p>
+      <!-- EXPERIENCE & COMPETITIONS -->
+      <section class="reveal" id="experience">
+        <h2 class="section-label">Experience &amp; Competitions</h2>
 
-        <h4>WRITING</h4>
-        <p class="plain-p">Nothing here yet — moving old newsletter essays soon.</p>
+        <p class="exp-group-label">Full-Time</p>
+        <ul class="exp-list">
+          <li>
+            <span class="exp-role">SDE I</span>
+            <span class="exp-org">Intuit</span>
+          </li>
+          <li>
+            <span class="exp-role">SDE</span>
+            <span class="exp-org">Walmart Global Tech</span>
+          </li>
+        </ul>
+
+        <p class="exp-group-label">Internships</p>
+        <ul class="exp-list">
+          <li>
+            <span class="exp-role">Quant Research Intern</span>
+            <span class="exp-org">Karna Stock Broking</span>
+          </li>
+          <li>
+            <span class="exp-role">Research Consultant</span>
+            <span class="exp-org">WorldQuant BRAIN</span>
+          </li>
+          <li>
+            <span class="exp-role">SDE Intern</span>
+            <span class="exp-org">CRED</span>
+          </li>
+          <li>
+            <span class="exp-role">SDE Intern</span>
+            <span class="exp-org">Walmart Global Tech</span>
+          </li>
+        </ul>
+
+        <p class="plain-p" style="margin-top: 20px;">
+          <strong>Competitions:</strong> IMC Prosperity 4 (Global Rank 35 / 18,803) · Jump Trading
+          Probability Cup (Global Rank 47) · Codeforces Master (peak 2176, 1,000+ problems solved).
+        </p>
       </section>
     </main>
 
-    <aside class="visual-pane">
-      <div class="canvas-wrap">
-        <canvas id="viz"></canvas>
-      </div>
-      <div class="caption">
-        <span id="viz-caption">I-SPLINE // NO-ARB FIT &amp; J-SPLINE DENSITY</span>
-        <span class="hint" id="viz-hint">DRAG DOTS</span>
+    <aside class="visual-pane" aria-label="Unified interactive research canvas">
+      <div class="instrument">
+        <div class="instrument-header">
+          <span id="viz-caption">01 // I-SPLINE FIT &amp; J-SPLINE DENSITY</span>
+          <span class="hint" id="viz-hint">DRAG DOTS</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="viz"></canvas>
+        </div>
+
+        <div class="controls-stack">
+          <div class="switcher" role="group" aria-label="Research pillar">
+            <button data-pillar-btn="finance" aria-pressed="true" class="active">01 Math Finance</button>
+            <button data-pillar-btn="ml" aria-pressed="false">02 ML</button>
+            <button data-pillar-btn="db" aria-pressed="false">03 Databases</button>
+          </div>
+          <div class="sub-tabs" id="sub-tabs" role="group" aria-label="Visualization mode"></div>
+          <div class="sub-caption" id="viz-sub"></div>
+        </div>
       </div>
     </aside>
   </div>
 
-  <div class="switcher" role="group" aria-label="Visual mode">
-    <button data-mode="ispline" class="active">01 I-Spline</button>
-    <button data-mode="hilbert">02 Hilbert</button>
-    <button data-mode="engine">03 ENGINE</button>
-  </div>
-
   <script>
-    // Smooth scroll-reveal entrance
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-    );
-    document.querySelectorAll(".reveal").forEach((el, i) => {
-      el.style.transitionDelay = `${Math.min(i * 60, 240)}ms`;
-      observer.observe(el);
-    });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Scroll reveal
+    const reveals = document.querySelectorAll(".reveal");
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      reveals.forEach((el) => el.classList.add("visible"));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.06, rootMargin: "0px 0px -20px 0px" }
+      );
+      reveals.forEach((el, i) => {
+        el.style.transitionDelay = `${Math.min(i * 50, 200)}ms`;
+        revealObserver.observe(el);
+      });
+    }
+
+    // Unified Canvas — single pool of 64 nodes morphing across all 7 research views
     const canvas = document.getElementById("viz");
     const ctx = canvas.getContext("2d");
     const captionEl = document.getElementById("viz-caption");
     const hintEl = document.getElementById("viz-hint");
-    const buttons = document.querySelectorAll(".switcher button");
+    const subEl = document.getElementById("viz-sub");
+    const subTabsEl = document.getElementById("sub-tabs");
+    const pillarButtons = document.querySelectorAll(".switcher button");
+    const focusItems = document.querySelectorAll(".item[data-focus]");
 
-    const meta = {
-      ispline: { cap: "I-SPLINE // NO-ARB FIT & J-SPLINE DENSITY", hint: "DRAG DOTS" },
-      hilbert: { cap: "HILBERT R-TREE // 2D-C ORDER, LHV & RANGE QUERY", hint: "DRAG QUERY" },
-      engine:  { cap: "ENGINE // FROZEN LLM + GNN SIDE-TUNING", hint: "CLICK EXIT LAYER" }
+    const PILLAR_VIEWS = {
+      finance: [
+        { id: "ispline", label: "I-Spline" },
+        { id: "sgt", label: "SGT" },
+        { id: "yield", label: "Yield 3D" }
+      ],
+      ml: [
+        { id: "routing", label: "Routing" },
+        { id: "engine", label: "ENGINE" }
+      ],
+      db: [
+        { id: "clickhouse", label: "Scaling" },
+        { id: "hilbert", label: "Hilbert R-Tree" }
+      ]
     };
 
-    let mode = "ispline";
+    const VIEW_META = {
+      ispline: {
+        pillar: "finance",
+        cap: "01 // I-SPLINE FIT & J-SPLINE DENSITY",
+        hint: "DRAG DOTS",
+        cursor: "crosshair",
+        sub: "Monotone call curve (top) · risk-neutral density f(K) ≥ 0 (bottom)"
+      },
+      sgt: {
+        pillar: "finance",
+        cap: "01 // UNIMODAL & SGT HEAVY TAILS",
+        hint: "DRAG SKEW",
+        cursor: "ew-resize",
+        sub: "Skewed Generalized T density vs. dashed Gaussian baseline"
+      },
+      yield: {
+        pillar: "finance",
+        cap: "01 // 3-AXIS YIELD ROTATION & HUBER CUBIC",
+        hint: "DRAG TO ORBIT",
+        cursor: "grab",
+        sub: "Standardized (duration, coupon, yield) · 4.93 bp held-out MAE"
+      },
+      routing: {
+        pillar: "ml",
+        cap: "02 // TASK-AWARE LLM ROUTING",
+        hint: "DRAG BUDGET",
+        cursor: "ew-resize",
+        sub: "ARC-Challenge: 140/200 ref · 101/200 @ 50% offload · 59/200 alt"
+      },
+      engine: {
+        pillar: "ml",
+        cap: "02 // ENGINE: FROZEN LLM + G-LADDER",
+        hint: "CLICK LAYER",
+        cursor: "pointer",
+        sub: "Cached training (12×) · dynamic early exit (up to 5× inference)"
+      },
+      clickhouse: {
+        pillar: "db",
+        cap: "03 // CLICKHOUSE: 1 NODE VS SHARDED",
+        hint: "CLICK TO TOGGLE",
+        cursor: "pointer",
+        sub: "Single-node vertical vs. 2-node ZooKeeper-coordinated cluster"
+      },
+      hilbert: {
+        pillar: "db",
+        cap: "03 // HILBERT R-TREE (2D-c · LHV)",
+        hint: "DRAG QUERY",
+        cursor: "move",
+        sub: "Drag query rectangle to inspect live leaf pruning & intersections"
+      }
+    };
+
+    let view = "ispline";
+    let lockedByClick = false;
+    let cw = 480;
+    let ch = 480;
     let start = performance.now();
 
-    // --- Interactive + automated state ---
-    let qCenter = { x: 0.62, y: 0.56 };
-    let draggingHilbert = false;
-    let lastHilbertTouch = -999;
+    const N = 64;
+    const nodes = Array.from({ length: N }, (_, i) => ({
+      i, x: 240, y: 240, tx: 240, ty: 240,
+      alpha: 0.65, talpha: 0.65, r: 2.2, tr: 2.2, accent: 0, taccent: 0
+    }));
 
+    // Interactive state
     const numQuotes = 9;
     const quoteOffsets = new Array(numQuotes).fill(0);
     let activeQuote = -1;
     let lastQuoteTouch = -999;
     let lastQuoteScreen = [];
 
-    let exitLayer = 1;
+    let sgtSkew = -0.25;
+    let draggingSgt = false;
+
+    let yaw = -0.45;
+    let pitch = 0.34;
+    let draggingOrbit = false;
+    let lastOrbitPos = { x: 0, y: 0 };
+
+    let budgetFrac = 0.5;
+    let draggingBudget = false;
+
+    let exitLayer = 2;
     const engineLevels = 6;
 
-    function getPointer(e) {
-      const rect = canvas.getBoundingClientRect();
-      return {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-        w: rect.width,
-        h: rect.height
-      };
-    }
+    let chSharded = true;
 
-    canvas.addEventListener("pointerdown", (e) => {
-      const p = getPointer(e);
-      canvas.setPointerCapture(e.pointerId);
+    let qCenter = { x: 0.60, y: 0.50 };
+    let draggingHilbert = false;
+    let lastHilbertTouch = -999;
 
-      if (mode === "hilbert") {
-        draggingHilbert = true;
-        lastHilbertTouch = performance.now();
-        qCenter.x = Math.min(0.88, Math.max(0.12, p.x / p.w));
-        qCenter.y = Math.min(0.88, Math.max(0.12, p.y / p.h));
-      } else if (mode === "ispline") {
-        let best = -1, bestDist = 18;
-        lastQuoteScreen.forEach((pt, idx) => {
-          const d = Math.hypot(p.x - pt.x, p.y - pt.y);
-          if (d < bestDist) { bestDist = d; best = idx; }
-        });
-        activeQuote = best;
-        if (activeQuote !== -1) lastQuoteTouch = performance.now();
-      } else if (mode === "engine") {
-        const padY = 66;
-        const gh = p.h - padY * 2;
-        const raw = Math.round(((p.y - padY) / gh) * (engineLevels - 1));
-        exitLayer = Math.max(0, Math.min(engineLevels - 1, raw));
-      }
+    const yieldCloud = Array.from({ length: N }, (_, i) => {
+      const u = (i / (N - 1)) * 2.8 - 1.4;
+      const noiseA = Math.sin(i * 12.9898) * 0.22;
+      const noiseB = Math.cos(i * 78.233) * 0.16;
+      const v = -0.478 + 0.512 * u + 0.067 * u * u - 0.111 * u * u * u + noiseA * 0.55;
+      return { u, v, w: noiseB * 0.9, isOutlier: i % 13 === 0 };
     });
 
-    canvas.addEventListener("pointermove", (e) => {
-      const p = getPointer(e);
-
-      if (mode === "hilbert" && draggingHilbert) {
-        lastHilbertTouch = performance.now();
-        qCenter.x = Math.min(0.88, Math.max(0.12, p.x / p.w));
-        qCenter.y = Math.min(0.88, Math.max(0.12, p.y / p.h));
-      } else if (mode === "ispline" && activeQuote !== -1) {
-        lastQuoteTouch = performance.now();
-        const pt = lastQuoteScreen[activeQuote];
-        if (pt) {
-          const delta = (p.y - pt.baseY) / pt.topH;
-          quoteOffsets[activeQuote] = Math.max(-0.45, Math.min(0.45, delta));
-        }
-      }
-    });
-
-    function stopDrag() {
-      if (draggingHilbert) lastHilbertTouch = performance.now();
-      if (activeQuote !== -1) lastQuoteTouch = performance.now();
-      draggingHilbert = false;
-      activeQuote = -1;
+    function roundRectPath(x, y, rw, rh, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + rw - r, y);
+      ctx.quadraticCurveTo(x + rw, y, x + rw, y + r);
+      ctx.lineTo(x + rw, y + rh - r);
+      ctx.quadraticCurveTo(x + rw, y + rh, x + rw - r, y + rh);
+      ctx.lineTo(x + r, y + rh);
+      ctx.quadraticCurveTo(x, y + rh, x, y + rh - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
     }
 
-    canvas.addEventListener("pointerup", stopDrag);
-    canvas.addEventListener("pointercancel", stopDrag);
+    function renderSubTabs() {
+      const pillar = VIEW_META[view].pillar;
+      const tabs = PILLAR_VIEWS[pillar];
+      subTabsEl.innerHTML = "";
+      tabs.forEach((tab) => {
+        const b = document.createElement("button");
+        b.textContent = tab.label;
+        b.setAttribute("aria-pressed", tab.id === view ? "true" : "false");
+        if (tab.id === view) b.classList.add("active");
+        b.addEventListener("click", () => setView(tab.id, true));
+        subTabsEl.appendChild(b);
+      });
+    }
+
+    function setView(nextView, manual = false) {
+      if (!VIEW_META[nextView]) return;
+      view = nextView;
+      if (manual) lockedByClick = true;
+
+      const meta = VIEW_META[view];
+      captionEl.textContent = meta.cap;
+      hintEl.textContent = meta.hint;
+      subEl.textContent = meta.sub;
+      canvas.style.cursor = meta.cursor;
+
+      pillarButtons.forEach((b) => {
+        const match = b.dataset.pillarBtn === meta.pillar;
+        b.classList.toggle("active", match);
+        b.setAttribute("aria-pressed", match ? "true" : "false");
+      });
+
+      focusItems.forEach((el) => {
+        el.classList.toggle("is-focused", el.dataset.focus === view);
+      });
+
+      renderSubTabs();
+    }
+
+    pillarButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.pillarBtn;
+        setView(PILLAR_VIEWS[p][0].id, true);
+      });
+    });
+
+    focusItems.forEach((item) => {
+      item.addEventListener("mouseenter", () => {
+        lockedByClick = false;
+        setView(item.dataset.focus, false);
+      });
+      item.addEventListener("focusin", () => {
+        lockedByClick = false;
+        setView(item.dataset.focus, false);
+      });
+    });
+
+    // Scroll-linked pillar detection
+    if ("IntersectionObserver" in window) {
+      const pillarObserver = new IntersectionObserver(
+        (entries) => {
+          if (lockedByClick) return;
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible.length > 0) {
+            const pillar = visible[0].target.dataset.pillar;
+            if (pillar && VIEW_META[view].pillar !== pillar) {
+              setView(PILLAR_VIEWS[pillar][0].id, false);
+            }
+          }
+        },
+        { threshold: [0.25, 0.5], rootMargin: "-15% 0px -35% 0px" }
+      );
+      document.querySelectorAll("section[data-pillar]").forEach((sec) => {
+        pillarObserver.observe(sec);
+      });
+    }
+
+    // Initialize tabs & caption state
+    setView("ispline", false);
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      cw = Math.max(1, rect.width);
+      ch = Math.max(1, rect.height);
+      canvas.width = Math.max(1, Math.floor(cw * dpr));
+      canvas.height = Math.max(1, Math.floor(ch * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     window.addEventListener("resize", resize);
     resize();
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (btn.dataset.mode === mode) return;
-        const nextMode = btn.dataset.mode;
-        buttons.forEach((b) => b.classList.toggle("active", b === btn));
-        canvas.classList.add("switching");
-        setTimeout(() => {
-          mode = nextMode;
-          captionEl.textContent = meta[mode].cap;
-          hintEl.textContent = meta[mode].hint;
-          canvas.classList.remove("switching");
-        }, 160);
-      });
+    function getPointer(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top, w: rect.width, h: rect.height };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const p = getPointer(e);
+      canvas.setPointerCapture(e.pointerId);
+
+      if (view === "ispline") {
+        let best = -1;
+        let bestDist = 20;
+        lastQuoteScreen.forEach((pt, idx) => {
+          const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+          if (d < bestDist) { bestDist = d; best = idx; }
+        });
+        activeQuote = best;
+        if (activeQuote !== -1) lastQuoteTouch = performance.now();
+      } else if (view === "sgt") {
+        draggingSgt = true;
+        sgtSkew = Math.max(-0.85, Math.min(0.85, ((p.x / p.w) - 0.5) * 1.9));
+      } else if (view === "yield") {
+        draggingOrbit = true;
+        canvas.style.cursor = "grabbing";
+        lastOrbitPos = { x: p.x, y: p.y };
+      } else if (view === "routing") {
+        draggingBudget = true;
+        const padX = 40;
+        budgetFrac = Math.max(0, Math.min(1, (p.x - padX) / (p.w - padX * 2)));
+      } else if (view === "engine") {
+        const padY = 66;
+        const gh = p.h - padY * 2;
+        const raw = Math.round(((p.y - padY) / gh) * (engineLevels - 1));
+        exitLayer = Math.max(0, Math.min(engineLevels - 1, raw));
+      } else if (view === "hilbert") {
+        draggingHilbert = true;
+        lastHilbertTouch = performance.now();
+        qCenter.x = Math.min(0.84, Math.max(0.16, p.x / p.w));
+        qCenter.y = Math.min(0.82, Math.max(0.16, p.y / p.h));
+      } else if (view === "clickhouse") {
+        chSharded = !chSharded;
+      }
     });
 
-    function drawISpline(w, h, t) {
+    canvas.addEventListener("pointermove", (e) => {
+      const p = getPointer(e);
+      if (view === "ispline" && activeQuote !== -1) {
+        lastQuoteTouch = performance.now();
+        const pt = lastQuoteScreen[activeQuote];
+        if (pt) quoteOffsets[activeQuote] = Math.max(-0.42, Math.min(0.42, (p.y - pt.baseY) / pt.topH));
+      } else if (view === "sgt" && draggingSgt) {
+        sgtSkew = Math.max(-0.85, Math.min(0.85, ((p.x / p.w) - 0.5) * 1.9));
+      } else if (view === "yield" && draggingOrbit) {
+        yaw += (p.x - lastOrbitPos.x) * 0.01;
+        pitch = Math.max(-1.05, Math.min(1.05, pitch + (p.y - lastOrbitPos.y) * 0.01));
+        lastOrbitPos = { x: p.x, y: p.y };
+      } else if (view === "routing" && draggingBudget) {
+        const padX = 40;
+        budgetFrac = Math.max(0, Math.min(1, (p.x - padX) / (p.w - padX * 2)));
+      } else if (view === "hilbert" && draggingHilbert) {
+        lastHilbertTouch = performance.now();
+        qCenter.x = Math.min(0.84, Math.max(0.16, p.x / p.w));
+        qCenter.y = Math.min(0.82, Math.max(0.16, p.y / p.h));
+      }
+    });
+
+    function stopDrag() {
+      if (draggingHilbert) lastHilbertTouch = performance.now();
+      if (activeQuote !== -1) lastQuoteTouch = performance.now();
+      if (draggingOrbit) canvas.style.cursor = "grab";
+      activeQuote = -1;
+      draggingSgt = false;
+      draggingOrbit = false;
+      draggingBudget = false;
+      draggingHilbert = false;
+    }
+
+    canvas.addEventListener("pointerup", stopDrag);
+    canvas.addEventListener("pointercancel", stopDrag);
+
+    function drawGrid(w, h) {
+      const step = 48;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.024)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = step; x < w; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+      for (let y = step; y < h; y += step) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+      ctx.stroke();
+    }
+
+    function d2xy(n, d) {
+      let rx, ry, x = 0, y = 0;
+      for (let s = 1; s < n; s *= 2) {
+        rx = 1 & (d / 2);
+        ry = 1 & (d ^ rx);
+        if (ry === 0) {
+          if (rx === 1) { x = s - 1 - x; y = s - 1 - y; }
+          const tmp = x; x = y; y = tmp;
+        }
+        x += s * rx; y += s * ry;
+        d = Math.floor(d / 4);
+      }
+      return { x, y };
+    }
+
+    function renderISpline(w, h, t) {
       const padX = 36;
       const gw = w - padX * 2;
-      const topY = 46;
-      const topH = h * 0.42;
-      const botY = topY + topH + 34;
-      const botH = h * 0.26;
-
-      ctx.font = "9.5px 'JetBrains Mono', monospace";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "bottom";
-
-      const knots = [0.2, 0.38, 0.5, 0.62, 0.8];
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
-      ctx.lineWidth = 1;
-      for (const k of knots) {
-        const kx = padX + k * gw;
-        ctx.beginPath();
-        ctx.moveTo(kx, topY);
-        ctx.lineTo(kx, botY + botH);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = "rgba(158, 151, 143, 0.72)";
-      ctx.fillText("I-SPLINE CALL / IV FIT (NO-ARB)", padX, topY - 8);
-      ctx.fillText("J-SPLINE RISK-NEUTRAL DENSITY  f(K) >= 0", padX, botY - 8);
-
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-      ctx.beginPath();
-      ctx.moveTo(padX, topY + topH);
-      ctx.lineTo(padX + gw, topY + topH);
-      ctx.moveTo(padX, botY + botH);
-      ctx.lineTo(padX + gw, botY + botH);
-      ctx.stroke();
+      const topY = 54;
+      const topH = h * 0.39;
+      const botY = topY + topH + 40;
+      const botH = h * 0.25;
 
       const idleSec = (performance.now() - lastQuoteTouch) / 1000;
-      const autoWeight = activeQuote === -1 && idleSec > 1.2 ? Math.min(1, (idleSec - 1.2) / 1.5) : 0;
-      const effectiveOffsets = quoteOffsets.map((off, idx) => {
-        const wave = Math.sin(t * 1.15 + idx * 0.65) * 0.045;
-        return off + wave * autoWeight;
-      });
+      const autoW = !reducedMotion && activeQuote === -1 && idleSec > 1.2 ? Math.min(1, (idleSec - 1.2) / 1.4) : 0;
+      const eff = quoteOffsets.map((off, idx) => off + Math.sin(t * 1.15 + idx * 0.65) * 0.038 * autoW);
 
-      const samples = 64;
-      const rawMono = [];
-      for (let i = 0; i <= samples; i++) {
-        const u = i / samples;
-        const z1 = (u - 0.48) / 0.16;
-        let base = 0.5 * (1 - Math.tanh(z1 * 1.4));
-
+      const raw = [];
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1);
+        let base = 0.5 * (1 - Math.tanh(((u - 0.48) / 0.16) * 1.4));
         let bump = 0;
         for (let q = 0; q < numQuotes; q++) {
           const qu = (q + 0.5) / numQuotes;
           const dist = (u - qu) / 0.11;
-          bump -= effectiveOffsets[q] * Math.exp(-0.5 * dist * dist) * 0.65;
+          bump -= eff[q] * Math.exp(-0.5 * dist * dist) * 0.65;
         }
-        rawMono.push(Math.max(0.02, Math.min(0.98, base + bump)));
+        raw.push(Math.max(0.02, Math.min(0.98, base + bump)));
       }
-
-      const mono = [...rawMono];
-      for (let i = 1; i <= samples; i++) {
-        if (mono[i] > mono[i - 1]) mono[i] = mono[i - 1];
-      }
+      const mono = [...raw];
+      for (let i = 1; i < N; i++) if (mono[i] > mono[i - 1]) mono[i] = mono[i - 1];
 
       const dens = [];
       let maxD = 0.01;
-      for (let i = 0; i <= samples; i++) {
-        const prev = i > 0 ? mono[i - 1] : mono[i];
-        const next = i < samples ? mono[i + 1] : mono[i];
-        const d = Math.max(0, prev - next);
+      for (let i = 0; i < N; i++) {
+        const d = Math.max(0, (i > 0 ? mono[i - 1] : mono[i]) - (i < N - 1 ? mono[i + 1] : mono[i]));
         dens.push(d);
         if (d > maxD) maxD = d;
       }
 
+      ctx.font = "9.5px 'JetBrains Mono', monospace";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "bottom";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.055)";
+      ctx.lineWidth = 1;
+      [0.2, 0.38, 0.5, 0.62, 0.8].forEach((k) => {
+        const kx = padX + k * gw;
+        ctx.beginPath(); ctx.moveTo(kx, topY); ctx.lineTo(kx, botY + botH); ctx.stroke();
+      });
+      ctx.fillStyle = "rgba(157, 149, 140, 0.76)";
+      ctx.fillText("I-SPLINE CALL FIT (NO-ARB QP)", padX, topY - 10);
+      ctx.fillText("J-SPLINE DENSITY  f(K) ≥ 0", padX, botY - 10);
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.beginPath();
+      ctx.moveTo(padX, topY + topH); ctx.lineTo(padX + gw, topY + topH);
+      ctx.moveTo(padX, botY + botH); ctx.lineTo(padX + gw, botY + botH);
+      ctx.stroke();
+
       ctx.beginPath();
       ctx.moveTo(padX, botY + botH);
-      for (let i = 0; i <= samples; i++) {
-        const px = padX + (i / samples) * gw;
-        const py = botY + botH - (dens[i] / maxD) * botH * 0.92;
-        ctx.lineTo(px, py);
+      for (let i = 0; i < N; i++) {
+        ctx.lineTo(padX + (i / (N - 1)) * gw, botY + botH - (dens[i] / maxD) * botH * 0.92);
       }
       ctx.lineTo(padX + gw, botY + botH);
       ctx.closePath();
       const grad = ctx.createLinearGradient(0, botY, 0, botY + botH);
-      grad.addColorStop(0, "rgba(217, 122, 84, 0.28)");
-      grad.addColorStop(1, "rgba(217, 122, 84, 0.03)");
+      grad.addColorStop(0, "rgba(217, 122, 84, 0.3)");
+      grad.addColorStop(1, "rgba(217, 122, 84, 0.02)");
       ctx.fillStyle = grad;
       ctx.fill();
 
       ctx.beginPath();
-      for (let i = 0; i <= samples; i++) {
-        const px = padX + (i / samples) * gw;
+      for (let i = 0; i < N; i++) {
+        const px = padX + (i / (N - 1)) * gw;
         const py = botY + botH - (dens[i] / maxD) * botH * 0.92;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
-      ctx.strokeStyle = "rgba(217, 122, 84, 0.95)";
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "#d97a54";
+      ctx.lineWidth = 1.7;
       ctx.stroke();
 
       ctx.beginPath();
-      for (let i = 0; i <= samples; i++) {
-        const px = padX + (i / samples) * gw;
+      for (let i = 0; i < N; i++) {
+        const px = padX + (i / (N - 1)) * gw;
         const py = topY + (1 - mono[i]) * (topH - 10) + 4;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        nodes[i].tx = px;
+        nodes[i].ty = i % 2 === 0 ? py : botY + botH - (dens[i] / maxD) * botH * 0.92;
+        nodes[i].tr = i % 2 === 0 ? 1.4 : 1.7;
+        nodes[i].talpha = i % 2 === 0 ? 0.5 : 0.72;
+        nodes[i].taccent = i % 2 === 0 ? 0 : 1;
       }
-      ctx.strokeStyle = "#ece8e1";
-      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "#efebe4";
+      ctx.lineWidth = 1.9;
       ctx.stroke();
 
       lastQuoteScreen = [];
       for (let q = 0; q < numQuotes; q++) {
         const qu = (q + 0.5) / numQuotes;
-        const z1 = (qu - 0.48) / 0.16;
-        const base = 0.5 * (1 - Math.tanh(z1 * 1.4));
+        const base = 0.5 * (1 - Math.tanh(((qu - 0.48) / 0.16) * 1.4));
         const px = padX + qu * gw;
         const baseY = topY + (1 - base) * (topH - 10) + 4;
-        const py = Math.max(topY + 4, Math.min(topY + topH - 4, baseY + effectiveOffsets[q] * topH));
-
+        const py = Math.max(topY + 4, Math.min(topY + topH - 4, baseY + eff[q] * topH));
         lastQuoteScreen.push({ x: px, y: py, baseY, topH });
 
-        const fitIdx = Math.round(qu * samples);
-        const fitY = topY + (1 - mono[fitIdx]) * (topH - 10) + 4;
-        ctx.strokeStyle = "rgba(217, 122, 84, 0.25)";
+        const fitY = topY + (1 - mono[Math.round(qu * (N - 1))]) * (topH - 10) + 4;
+        ctx.strokeStyle = "rgba(217, 122, 84, 0.28)";
         ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(px, fitY);
-        ctx.lineTo(px, py);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(px, fitY); ctx.lineTo(px, py); ctx.stroke();
 
+        ctx.save();
         if (q === activeQuote) {
-          ctx.save();
-          ctx.shadowColor = "rgba(217, 122, 84, 0.85)";
+          ctx.shadowColor = "rgba(217, 122, 84, 0.9)";
           ctx.shadowBlur = 12;
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.arc(px, py, 4.6, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        } else {
-          ctx.fillStyle = "rgba(217, 122, 84, 0.95)";
-          ctx.beginPath();
-          ctx.arc(px, py, 3.4, 0, Math.PI * 2);
-          ctx.fill();
         }
-        ctx.strokeStyle = "rgba(16, 15, 15, 0.85)";
-        ctx.lineWidth = 1;
+        ctx.fillStyle = q === activeQuote ? "#ffffff" : "#d97a54";
+        ctx.beginPath(); ctx.arc(px, py, q === activeQuote ? 4.8 : 3.6, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        ctx.strokeStyle = "#0e0d0c";
+        ctx.lineWidth = 1.1;
         ctx.stroke();
       }
     }
 
-    function drawHilbert(w, h, t) {
-      const order = 3;
-      const n = 1 << order;
-      const pad = 42;
-      const size = Math.min(w, h) - pad * 2;
-      const ox = (w - size) / 2;
-      const oy = (h - size) / 2;
-      const step = size / (n - 1);
+    function renderSGT(w, h, t) {
+      const padX = 40;
+      const gw = w - padX * 2;
+      const baseY = h * 0.74;
+      const height = h * 0.48;
+      const skew = draggingSgt || reducedMotion ? sgtSkew : sgtSkew + Math.sin(t * 0.7) * 0.14;
 
-      function d2xy(n, d) {
-        let rx, ry, x = 0, y = 0;
-        for (let s = 1; s < n; s *= 2) {
-          rx = 1 & (d / 2);
-          ry = 1 & (d ^ rx);
-          if (ry === 0) {
-            if (rx === 1) { x = s - 1 - x; y = s - 1 - y; }
-            const tmp = x; x = y; y = tmp;
-          }
-          x += s * rx;
-          y += s * ry;
-          d = Math.floor(d / 4);
-        }
-        return { x: ox + x * step, y: oy + y * step };
+      ctx.font = "9.5px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "rgba(157, 149, 140, 0.76)";
+      ctx.textAlign = "left";
+      ctx.fillText("UNIMODAL SGT DENSITY  vs.  GAUSSIAN", padX, 52);
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padX, baseY); ctx.lineTo(padX + gw, baseY); ctx.stroke();
+
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "rgba(239, 235, 228, 0.34)";
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const z = ((i / (N - 1)) - 0.5) * 7.2;
+        const py = baseY - Math.exp(-0.5 * z * z) * height * 0.72;
+        if (i === 0) ctx.moveTo(padX + (i / (N - 1)) * gw, py);
+        else ctx.lineTo(padX + (i / (N - 1)) * gw, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      const vals = [];
+      let maxV = 0.01;
+      for (let i = 0; i < N; i++) {
+        const z = ((i / (N - 1)) - 0.5) * 7.2;
+        const scale = z < 0 ? 1 - skew * 0.45 : 1 + skew * 0.45;
+        const v = Math.pow(1 + (z * z) / (2.6 * scale * scale), -1.85);
+        vals.push(v);
+        if (v > maxV) maxV = v;
       }
 
-      const total = n * n;
+      ctx.beginPath();
+      ctx.moveTo(padX, baseY);
+      for (let i = 0; i < N; i++) {
+        const px = padX + (i / (N - 1)) * gw;
+        const py = baseY - (vals[i] / maxV) * height;
+        ctx.lineTo(px, py);
+        nodes[i].tx = px;
+        nodes[i].ty = py;
+        nodes[i].tr = Math.abs(i - N / 2) > 18 ? 2.4 : 1.7;
+        nodes[i].talpha = 0.85;
+        nodes[i].taccent = Math.abs(i - N / 2) > 14 ? 1 : 0.25;
+      }
+      ctx.lineTo(padX + gw, baseY);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, baseY - height, 0, baseY);
+      grad.addColorStop(0, "rgba(217, 122, 84, 0.28)");
+      grad.addColorStop(1, "rgba(217, 122, 84, 0.02)");
+      ctx.fillStyle = grad;
+      ctx.fill();
 
-      const head = (t * 10) % total;
-      ctx.lineWidth = 1.1;
-      for (let i = 0; i < total - 1; i++) {
-        const p1 = d2xy(n, i);
-        const p2 = d2xy(n, i + 1);
-        let dist = Math.abs(i - head);
-        if (dist > total / 2) dist = total - dist;
-        const glow = dist < 8 ? 0.18 + (1 - dist / 8) * 0.72 : 0.14;
-        ctx.strokeStyle = `rgba(217, 122, 84, ${glow})`;
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.stroke();
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const px = padX + (i / (N - 1)) * gw;
+        const py = baseY - (vals[i] / maxV) * height;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = "#d97a54";
+      ctx.lineWidth = 1.9;
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(157, 149, 140, 0.8)";
+      ctx.textAlign = "center";
+      ctx.fillText(`SKEW λ = ${skew.toFixed(2)}  ·  HEAVY-TAILED S&P 500 LOG RETURNS`, w / 2, h - 32);
+    }
+
+    function renderYield(w, h, t) {
+      const cx = w / 2;
+      const cy = h * 0.50;
+      const scale = Math.min(w, h) * 0.22;
+      const ry = draggingOrbit || reducedMotion ? yaw : yaw + Math.sin(t * 0.35) * 0.25;
+      const rx = pitch;
+
+      function proj(u, v, z) {
+        const x1 = u * Math.cos(ry) - z * Math.sin(ry);
+        const z1 = u * Math.sin(ry) + z * Math.cos(ry);
+        const y2 = v * Math.cos(rx) - z1 * Math.sin(rx);
+        const z2 = v * Math.sin(rx) + z1 * Math.cos(rx);
+        const p = 4.2 / (4.2 + z2);
+        return { x: cx + x1 * scale * p, y: cy - y2 * scale * p };
       }
 
-      const idleSec = (performance.now() - lastHilbertTouch) / 1000;
-      if (!draggingHilbert && idleSec > 1.8) {
-        const targetX = 0.5 + Math.sin(t * 0.42) * 0.22;
-        const targetY = 0.5 + Math.cos(t * 0.31) * 0.20;
-        qCenter.x += (targetX - qCenter.x) * 0.03;
-        qCenter.y += (targetY - qCenter.y) * 0.03;
+      ctx.font = "9.5px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "rgba(157, 149, 140, 0.76)";
+      ctx.textAlign = "left";
+      ctx.fillText("3-AXIS ROTATION → HUBER CUBIC", 36, 48);
+
+      const orig = proj(0, 0, 0);
+      [
+        { to: proj(1.7, 0, 0), label: "DUR" },
+        { to: proj(0, 1.5, 0), label: "YIELD" },
+        { to: proj(0, 0, 1.5), label: "COUPON" }
+      ].forEach((a) => {
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(orig.x, orig.y); ctx.lineTo(a.to.x, a.to.y); ctx.stroke();
+        ctx.fillStyle = "rgba(157, 149, 140, 0.7)";
+        ctx.fillText(a.label, a.to.x + 5, a.to.y - 2);
+      });
+
+      ctx.save();
+      ctx.shadowColor = "rgba(217, 122, 84, 0.45)";
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const u = (i / 40) * 2.8 - 1.4;
+        const v = -0.478 + 0.512 * u + 0.067 * u * u - 0.111 * u * u * u;
+        const pt = proj(u, v, 0);
+        if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = "#d97a54";
+      ctx.lineWidth = 2.1;
+      ctx.stroke();
+      ctx.restore();
+
+      for (let i = 0; i < N; i++) {
+        const c = yieldCloud[i];
+        const pt = proj(c.u, c.v, c.w);
+        nodes[i].tx = pt.x;
+        nodes[i].ty = pt.y;
+        nodes[i].tr = c.isOutlier ? 3.2 : 2.1;
+        nodes[i].talpha = c.isOutlier ? 0.96 : 0.74;
+        nodes[i].taccent = c.isOutlier ? 1 : 0;
       }
 
-      const qw = size * 0.34;
-      const qh = size * 0.28;
-      const qx = qCenter.x * w - qw / 2;
-      const qy = qCenter.y * h - qh / 2;
+      ctx.fillStyle = "rgba(157, 149, 140, 0.8)";
+      ctx.textAlign = "center";
+      ctx.fillText("EULER (−9.19°, 42.97°, −178.29°)  ·  4.93 bp HELD-OUT MAE", w / 2, h - 32);
+    }
 
-      function intersects(a, b) {
-        return !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
-      }
+    function renderRouting(w, h, t) {
+      const padX = 40;
+      const gw = w - padX * 2;
+      const refY = h * 0.28;
+      const altY = h * 0.62;
+      const splitX = padX + budgetFrac * gw;
 
-      const qBox = { x1: qx, y1: qy, x2: qx + qw, y2: qy + qh };
+      // Soft lane tracks
+      roundRectPath(padX - 10, refY - 30, gw + 20, 62, 10);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.018)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      roundRectPath(padX - 10, altY - 30, gw + 20, 62, 10);
+      ctx.fillStyle = "rgba(217, 122, 84, 0.03)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(217, 122, 84, 0.16)";
+      ctx.stroke();
 
       ctx.font = "9.5px 'JetBrains Mono', monospace";
       ctx.textAlign = "left";
-      ctx.textBaseline = "top";
-
-      const clusterSize = 16;
-      for (let c = 0; c < total; c += clusterSize) {
-        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-        const rects = [];
-
-        for (let k = c; k < c + clusterSize; k++) {
-          if (k % 3 !== 0) continue;
-          const p = d2xy(n, k);
-          const rw = 10 + ((k * 7) % 10);
-          const rh = 8 + ((k * 5) % 10);
-          const r = { x1: p.x - rw / 2, y1: p.y - rh / 2, x2: p.x + rw / 2, y2: p.y + rh / 2, cx: p.x, cy: p.y };
-          rects.push(r);
-          if (r.x1 < minX) minX = r.x1;
-          if (r.x2 > maxX) maxX = r.x2;
-          if (r.y1 < minY) minY = r.y1;
-          if (r.y2 > maxY) maxY = r.y2;
-        }
-
-        const mbr = { x1: minX - 6, y1: minY - 6, x2: maxX + 6, y2: maxY + 6 };
-        const hit = intersects(mbr, qBox);
-
-        ctx.strokeStyle = hit ? "rgba(217, 122, 84, 0.8)" : "rgba(255, 255, 255, 0.13)";
-        ctx.fillStyle = hit ? "rgba(217, 122, 84, 0.08)" : "transparent";
-        ctx.lineWidth = hit ? 1.3 : 1;
-        ctx.strokeRect(mbr.x1, mbr.y1, mbr.x2 - mbr.x1, mbr.y2 - mbr.y1);
-        if (hit) ctx.fillRect(mbr.x1, mbr.y1, mbr.x2 - mbr.x1, mbr.y2 - mbr.y1);
-
-        const lhv = c + clusterSize - 1;
-        ctx.fillStyle = hit ? "rgba(217, 122, 84, 0.95)" : "rgba(158, 151, 143, 0.45)";
-        ctx.fillText(`LHV:${lhv}`, mbr.x1 + 3, mbr.y1 + 2);
-
-        for (const r of rects) {
-          const rHit = hit && intersects(r, qBox);
-          ctx.strokeStyle = rHit ? "#ece8e1" : "rgba(236, 232, 225, 0.24)";
-          ctx.lineWidth = 1;
-          ctx.strokeRect(r.x1, r.y1, r.x2 - r.x1, r.y2 - r.y1);
-          ctx.fillStyle = rHit ? "#d97a54" : "rgba(236, 232, 225, 0.45)";
-          ctx.fillRect(r.cx - 1.2, r.cy - 1.2, 2.4, 2.4);
-        }
-      }
+      ctx.fillStyle = "rgba(239, 235, 228, 0.78)";
+      ctx.fillText("REFERENCE · 1.5B (70.0% ARC)", padX, refY - 38);
+      ctx.fillStyle = "#e68c67";
+      ctx.fillText("ALTERNATE · 0.5B (29.5% ARC)", padX, altY + 46);
 
       ctx.save();
-      if (draggingHilbert) {
-        ctx.shadowColor = "rgba(217, 122, 84, 0.5)";
-        ctx.shadowBlur = 14;
-      }
-      ctx.setLineDash([4, 3]);
-      ctx.strokeStyle = draggingHilbert ? "#d97a54" : "rgba(236, 232, 225, 0.9)";
-      ctx.lineWidth = 1.3;
-      ctx.strokeRect(qx, qy, qw, qh);
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#d97a54";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(splitX, 66); ctx.lineTo(splitX, h - 78); ctx.stroke();
       ctx.restore();
-      ctx.setLineDash([]);
-      ctx.fillStyle = draggingHilbert ? "#d97a54" : "rgba(236, 232, 225, 0.85)";
-      ctx.fillText("RANGE QUERY", qx + 4, qy - 13);
+
+      const estAcc = (70.0 * (1 - budgetFrac) + 29.5 * budgetFrac + Math.sin(budgetFrac * Math.PI) * 1.0).toFixed(1);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#e68c67";
+      ctx.fillText(`${Math.round(budgetFrac * 100)}% OFFLOAD`, splitX, 55);
+
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1);
+        const col = i % 16;
+        const row = Math.floor(i / 16);
+        const px = padX + (col / 15) * gw;
+        const isAlt = u < budgetFrac;
+        const laneY = isAlt ? altY : refY;
+        const py = laneY + (row - 1.5) * 12 + (reducedMotion ? 0 : Math.sin(t * 1.6 + i * 0.4) * 1.6);
+
+        nodes[i].tx = px;
+        nodes[i].ty = py;
+        nodes[i].tr = 2.6;
+        nodes[i].talpha = isAlt ? 0.92 : 0.74;
+        nodes[i].taccent = isAlt ? 1 : 0;
+      }
+
+      ctx.fillStyle = "rgba(157, 149, 140, 0.82)";
+      ctx.fillText(`BUDGET FRONTIER  ·  EST. ACC ~${estAcc}%  ·  BBEH −12.25% p50`, w / 2, h - 32);
     }
 
-    function drawEngine(w, h, t) {
+    function renderEngine(w, h, t) {
       const levels = engineLevels;
-      const padY = 66;
+      const padY = 68;
       const gh = h - padY * 2;
-      const llmX = w * 0.27;
+      const llmX = w * 0.28;
       const ladX = w * 0.62;
-      const boxW = 72;
+      const boxW = 76;
       const boxH = 26;
-      const radius = 5;
-
-      function roundRect(x, y, rw, rh, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + rw - r, y);
-        ctx.quadraticCurveTo(x + rw, y, x + rw, y + r);
-        ctx.lineTo(x + rw, y + rh - r);
-        ctx.quadraticCurveTo(x + rw, y + rh, x + rw - r, y + rh);
-        ctx.lineTo(x + r, y + rh);
-        ctx.quadraticCurveTo(x, y + rh, x, y + rh - r);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
-        ctx.closePath();
-      }
 
       ctx.font = "9.5px 'JetBrains Mono', monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-
-      ctx.fillStyle = "rgba(158, 151, 143, 0.65)";
+      ctx.fillStyle = "rgba(157, 149, 140, 0.72)";
       ctx.fillText("FROZEN LLM", llmX, padY - 30);
-      ctx.fillStyle = "rgba(217, 122, 84, 0.9)";
-      ctx.fillText("G-LADDER (TUNABLE)", ladX, padY - 30);
-
-      ctx.save();
-      ctx.setLineDash([2, 5]);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
-      ctx.beginPath();
-      ctx.moveTo((llmX + ladX) / 2, padY - 16);
-      ctx.lineTo((llmX + ladX) / 2, h - padY + 18);
-      ctx.stroke();
-      ctx.restore();
-
-      const flowPeriod = 2.6;
-      const flowPos = (t % flowPeriod) / flowPeriod;
+      ctx.fillStyle = "#e68c67";
+      ctx.fillText("G-LADDER", ladX, padY - 30);
 
       for (let i = 0; i < levels; i++) {
         const y = padY + (i / (levels - 1)) * gh;
         const skipped = i > exitLayer;
         const isExit = i === exitLayer;
 
-        roundRect(llmX - boxW / 2, y - boxH / 2, boxW, boxH, radius);
-        ctx.fillStyle = skipped ? "rgba(255, 255, 255, 0.008)" : "rgba(255, 255, 255, 0.032)";
+        roundRectPath(llmX - boxW / 2, y - boxH / 2, boxW, boxH, 6);
+        ctx.fillStyle = skipped ? "rgba(255,255,255,0.01)" : "rgba(255,255,255,0.036)";
         ctx.fill();
-        ctx.strokeStyle = skipped ? "rgba(255, 255, 255, 0.06)" : "rgba(255, 255, 255, 0.16)";
+        ctx.strokeStyle = skipped ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.18)";
         ctx.lineWidth = 1;
         ctx.stroke();
-
-        ctx.fillStyle = skipped ? "rgba(158, 151, 143, 0.22)" : "rgba(236, 232, 225, 0.72)";
+        ctx.fillStyle = skipped ? "rgba(157,149,140,0.28)" : "rgba(239,235,228,0.82)";
         ctx.fillText(`L${(i + 1) * 5}`, llmX, y);
 
+        ctx.save();
         if (isExit) {
-          ctx.save();
           ctx.shadowColor = "rgba(217, 122, 84, 0.45)";
           ctx.shadowBlur = 14;
-          roundRect(ladX - boxW / 2, y - boxH / 2, boxW, boxH, radius);
-          ctx.fillStyle = "rgba(217, 122, 84, 0.22)";
-          ctx.fill();
-          ctx.restore();
-        } else {
-          roundRect(ladX - boxW / 2, y - boxH / 2, boxW, boxH, radius);
-          ctx.fillStyle = skipped ? "rgba(217, 122, 84, 0.015)" : "rgba(217, 122, 84, 0.08)";
-          ctx.fill();
         }
-
-        roundRect(ladX - boxW / 2, y - boxH / 2, boxW, boxH, radius);
-        ctx.strokeStyle = skipped
-          ? "rgba(217, 122, 84, 0.12)"
-          : isExit
-          ? "rgba(217, 122, 84, 0.95)"
-          : "rgba(217, 122, 84, 0.42)";
+        roundRectPath(ladX - boxW / 2, y - boxH / 2, boxW, boxH, 6);
+        ctx.fillStyle = isExit ? "rgba(217,122,84,0.24)" : skipped ? "rgba(217,122,84,0.018)" : "rgba(217,122,84,0.09)";
+        ctx.fill();
+        ctx.strokeStyle = isExit ? "#e68c67" : skipped ? "rgba(217,122,84,0.15)" : "rgba(217,122,84,0.44)";
         ctx.lineWidth = isExit ? 1.4 : 1;
         ctx.stroke();
-
-        ctx.fillStyle = skipped
-          ? "rgba(217, 122, 84, 0.25)"
-          : isExit
-          ? "#ece8e1"
-          : "rgba(217, 122, 84, 0.9)";
+        ctx.restore();
+        ctx.fillStyle = isExit ? "#efebe4" : skipped ? "rgba(217,122,84,0.3)" : "#d97a54";
         ctx.fillText("GNN", ladX, y);
 
-        const x1 = llmX + boxW / 2;
-        const x2 = ladX - boxW / 2;
-        ctx.strokeStyle = skipped
-          ? "rgba(255, 255, 255, 0.05)"
-          : isExit
-          ? "rgba(217, 122, 84, 0.85)"
-          : "rgba(255, 255, 255, 0.16)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(x1, y);
-        ctx.lineTo(x2, y);
-        ctx.stroke();
-
-        if (!skipped) {
-          const p = (t * 0.9 + i * 0.21) % 1;
-          const px = x1 + (x2 - x1) * p;
-          ctx.fillStyle = `rgba(217, 122, 84, ${0.35 + 0.65 * Math.sin(p * Math.PI)})`;
-          ctx.beginPath();
-          ctx.arc(px, y, 2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (i === 0) {
-          ctx.fillStyle = "rgba(158, 151, 143, 0.45)";
-          ctx.fillText("R→P", (x1 + x2) / 2, y - 9);
-        }
-
-        if (i < levels - 1) {
-          const yNext = padY + ((i + 1) / (levels - 1)) * gh;
-          const vSkipped = i >= exitLayer;
-
-          ctx.strokeStyle = vSkipped ? "rgba(255, 255, 255, 0.04)" : "rgba(255, 255, 255, 0.12)";
-          ctx.beginPath();
-          ctx.moveTo(llmX, y + boxH / 2);
-          ctx.lineTo(llmX, yNext - boxH / 2);
-          ctx.stroke();
-
-          ctx.strokeStyle = vSkipped ? "rgba(217, 122, 84, 0.1)" : "rgba(217, 122, 84, 0.45)";
-          ctx.beginPath();
-          ctx.moveTo(ladX, y + boxH / 2);
-          ctx.lineTo(ladX, yNext - boxH / 2);
-          ctx.stroke();
-
-          ctx.strokeStyle = vSkipped ? "rgba(217, 122, 84, 0.06)" : "rgba(217, 122, 84, 0.25)";
-          ctx.beginPath();
-          ctx.moveTo(ladX + boxW / 2, y + 6);
-          ctx.quadraticCurveTo(ladX + boxW / 2 + 16, (y + yNext) / 2, ladX + boxW / 2, yNext - 6);
-          ctx.stroke();
-        }
+        ctx.strokeStyle = isExit ? "rgba(217,122,84,0.85)" : skipped ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.16)";
+        ctx.beginPath(); ctx.moveTo(llmX + boxW / 2, y); ctx.lineTo(ladX - boxW / 2, y); ctx.stroke();
 
         if (isExit) {
-          const exitX = ladX + boxW / 2 + 46;
-          ctx.strokeStyle = "rgba(217, 122, 84, 0.85)";
+          const ex = ladX + boxW / 2 + 44;
+          ctx.save();
           ctx.setLineDash([3, 3]);
-          ctx.beginPath();
-          ctx.moveTo(ladX + boxW / 2, y);
-          ctx.lineTo(exitX, y);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          const ep = (t * 1.1) % 1;
-          const ex = ladX + boxW / 2 + ep * 46;
-          ctx.fillStyle = "#ece8e1";
-          ctx.beginPath();
-          ctx.arc(ex, y, 2.1, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = "#d97a54";
+          ctx.strokeStyle = "#e68c67";
+          ctx.beginPath(); ctx.moveTo(ladX + boxW / 2, y); ctx.lineTo(ex, y); ctx.stroke();
+          ctx.restore();
           ctx.textAlign = "left";
-          ctx.fillText("EXIT", exitX + 7, y);
+          ctx.fillStyle = "#e68c67";
+          ctx.fillText("EXIT", ex + 8, y);
           ctx.textAlign = "center";
-
-          const saved = Math.round(((levels - 1 - exitLayer) / (levels - 1)) * 100);
-          ctx.fillStyle = "rgba(158, 151, 143, 0.72)";
-          ctx.fillText(
-            saved > 0 ? `L${(exitLayer + 1) * 5} EXIT · ${saved}% SKIPPED` : "FULL PASS (NO EARLY EXIT)",
-            w * 0.46,
-            h - 22
-          );
         }
       }
 
-      if (exitLayer > 0) {
-        const activeSpan = (exitLayer / (levels - 1)) * gh;
-        const py = padY + flowPos * activeSpan;
-        ctx.fillStyle = "rgba(236, 232, 225, 0.85)";
+      for (let i = 0; i < N; i++) {
+        const layer = i % levels;
+        const y = padY + (layer / (levels - 1)) * gh;
+        const skipped = layer > exitLayer;
+        const isBridge = i >= 32;
+        const phase = reducedMotion ? 0.5 : (t * 0.75 + i * 0.08) % 1;
+        nodes[i].tx = isBridge
+          ? llmX + boxW / 2 + (ladX - llmX - boxW) * phase
+          : layer % 2 === 0
+            ? llmX - boxW / 2 - 12 - (i % 3) * 4
+            : ladX + boxW / 2 + 12 + (i % 3) * 4;
+        nodes[i].ty = y + (skipped ? 0 : Math.sin(t * 2 + i) * 2);
+        nodes[i].tr = skipped ? 1.0 : 1.9;
+        nodes[i].talpha = skipped ? 0.14 : 0.78;
+        nodes[i].taccent = isBridge || layer === exitLayer ? 1 : 0.2;
+      }
+
+      const skippedCount = levels - 1 - exitLayer;
+      const saved = Math.round((skippedCount / levels) * 100);
+      ctx.fillStyle = "rgba(157, 149, 140, 0.82)";
+      ctx.fillText(
+        skippedCount > 0
+          ? `L${(exitLayer + 1) * 5} EXIT  ·  ${skippedCount}/${levels} LAYERS SKIPPED (${saved}%)`
+          : `FULL PASS  ·  ${levels}/${levels} LAYERS RUN (0% SKIPPED)`,
+        w * 0.48,
+        h - 24
+      );
+    }
+
+    function renderClickHouse(w, h, t) {
+      const cx = w / 2;
+      const topY = 66;
+      const boxY = h * 0.55;
+
+      ctx.font = "9.5px 'JetBrains Mono', monospace";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "bottom";
+      ctx.fillStyle = "rgba(157, 149, 140, 0.78)";
+      ctx.fillText(
+        chSharded ? "HORIZONTAL · 2-NODE SHARDED CLUSTER" : "VERTICAL · SINGLE NODE (MORE CORES/RAM)",
+        38,
+        46
+      );
+
+      const rW = 144;
+      const rH = 28;
+      roundRectPath(cx - rW / 2, topY, rW, rH, 7);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.036)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#efebe4";
+      ctx.fillText("nPROBE / QUERY", cx, topY + rH / 2);
+
+      if (chSharded) {
+        const sW = 116;
+        const sH = 132;
+        const gap = 58;
+        const leftX = cx - gap / 2 - sW;
+        const rightX = cx + gap / 2;
+        const zkY = topY + 62;
+
+        roundRectPath(cx - 56, zkY - 12, 112, 24, 6);
+        ctx.fillStyle = "rgba(217, 122, 84, 0.13)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(217, 122, 84, 0.55)";
+        ctx.stroke();
+        ctx.fillStyle = "#e68c67";
+        ctx.fillText("ZOOKEEPER", cx, zkY);
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
         ctx.beginPath();
-        ctx.arc(llmX, py, 2.2, 0, Math.PI * 2);
+        ctx.moveTo(cx, topY + rH); ctx.lineTo(cx, zkY - 12);
+        ctx.moveTo(cx - 28, zkY + 12); ctx.lineTo(leftX + sW / 2, boxY - sH / 2);
+        ctx.moveTo(cx + 28, zkY + 12); ctx.lineTo(rightX + sW / 2, boxY - sH / 2);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(217, 122, 84, 0.7)";
+        ctx.beginPath(); ctx.moveTo(leftX + sW, boxY); ctx.lineTo(rightX, boxY); ctx.stroke();
+        ctx.restore();
+        ctx.font = "8.5px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "#e68c67";
+        ctx.fillText("JOIN", cx, boxY - 10);
+        ctx.font = "9.5px 'JetBrains Mono', monospace";
+
+        [
+          { x: leftX, label: "SHARD 1" },
+          { x: rightX, label: "SHARD 2" }
+        ].forEach((shard) => {
+          roundRectPath(shard.x, boxY - sH / 2, sW, sH, 10);
+          ctx.fillStyle = "rgba(217, 122, 84, 0.055)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(217, 122, 84, 0.48)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.fillStyle = "#efebe4";
+          ctx.fillText(shard.label, shard.x + sW / 2, boxY - sH / 2 - 12);
+        });
+
+        for (let i = 0; i < N; i++) {
+          if (i < 28) {
+            const c = i % 4, r = Math.floor(i / 4);
+            nodes[i].tx = leftX + 22 + c * 24;
+            nodes[i].ty = boxY - 46 + r * 15;
+            nodes[i].tr = 2.4; nodes[i].talpha = 0.88; nodes[i].taccent = 1;
+          } else if (i < 56) {
+            const idx = i - 28, c = idx % 4, r = Math.floor(idx / 4);
+            nodes[i].tx = rightX + 22 + c * 24;
+            nodes[i].ty = boxY - 46 + r * 15;
+            nodes[i].tr = 2.4; nodes[i].talpha = 0.88; nodes[i].taccent = 1;
+          } else {
+            const p = reducedMotion ? 0.5 : (t * 0.8 + i * 0.14) % 1;
+            const dir = i % 2 === 0 ? p : 1 - p;
+            nodes[i].tx = leftX + sW + dir * gap;
+            nodes[i].ty = boxY + Math.sin(t * 2 + i) * 3;
+            nodes[i].tr = 1.9; nodes[i].talpha = 0.86; nodes[i].taccent = 0.2;
+          }
+        }
+
+        ctx.fillStyle = "rgba(157, 149, 140, 0.84)";
+        ctx.fillText("~40% FASTER AT 600M ROWS  ·  HIGHER JOIN OVERHEAD", cx, h - 30);
+      } else {
+        const sW = 220;
+        const sH = 152;
+        const leftX = cx - sW / 2;
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+        ctx.beginPath(); ctx.moveTo(cx, topY + rH); ctx.lineTo(cx, boxY - sH / 2); ctx.stroke();
+
+        roundRectPath(leftX, boxY - sH / 2, sW, sH, 12);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.03)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(239, 235, 228, 0.34)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = "#efebe4";
+        ctx.fillText("SINGLE NODE (CPU ↑ · RAM ↑)", cx, boxY - sH / 2 - 12);
+
+        for (let i = 0; i < N; i++) {
+          const c = i % 8, r = Math.floor(i / 8);
+          nodes[i].tx = leftX + 26 + c * 24;
+          nodes[i].ty = boxY - 56 + r * 16;
+          nodes[i].tr = 2.4; nodes[i].talpha = 0.84; nodes[i].taccent = i % 3 === 0 ? 1 : 0.1;
+        }
+
+        ctx.fillStyle = "rgba(157, 149, 140, 0.84)";
+        ctx.fillText("ZERO NETWORK HOPS  ·  BEST FOR SMALL DATA & JOINS", cx, h - 30);
+      }
+    }
+
+    function renderHilbert(w, h, t) {
+      const order = 3;
+      const n = 1 << order;
+      const pad = 44;
+      const size = Math.min(w, h) - pad * 2;
+      const ox = (w - size) / 2;
+      const oy = (h - size) / 2 - 6;
+      const step = size / (n - 1);
+
+      const total = n * n;
+      const head = reducedMotion ? 24 : (t * 9) % total;
+
+      ctx.lineWidth = 1.1;
+      for (let i = 0; i < total - 1; i++) {
+        const a = d2xy(n, i), b = d2xy(n, i + 1);
+        let dist = Math.abs(i - head);
+        if (dist > total / 2) dist = total - dist;
+        const glow = dist < 8 ? 0.18 + (1 - dist / 8) * 0.65 : 0.14;
+        ctx.strokeStyle = `rgba(217, 122, 84, ${glow})`;
+        ctx.beginPath();
+        ctx.moveTo(ox + a.x * step, oy + a.y * step);
+        ctx.lineTo(ox + b.x * step, oy + b.y * step);
+        ctx.stroke();
+      }
+
+      const idleSec = (performance.now() - lastHilbertTouch) / 1000;
+      if (!reducedMotion && !draggingHilbert && idleSec > 1.8) {
+        const targetX = 0.5 + Math.sin(t * 0.42) * 0.22;
+        const targetY = 0.48 + Math.cos(t * 0.31) * 0.19;
+        qCenter.x += (targetX - qCenter.x) * 0.03;
+        qCenter.y += (targetY - qCenter.y) * 0.03;
+      }
+
+      const qw = size * 0.34, qh = size * 0.28;
+      const qx = qCenter.x * w - qw / 2, qy = qCenter.y * h - qh / 2;
+      const qBox = { x1: qx, y1: qy, x2: qx + qw, y2: qy + qh };
+      const hits = (a, b) => !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
+
+      ctx.font = "9px 'JetBrains Mono', monospace";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      const clusterSize = 16;
+      const totalLeaves = total / clusterSize;
+      let visitedLeaves = 0, matchedRects = 0, totalRects = 0;
+
+      for (let c = 0; c < total; c += clusterSize) {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        const rects = [];
+        for (let k = c; k < c + clusterSize; k++) {
+          const p = d2xy(n, k);
+          const px = ox + p.x * step, py = oy + p.y * step;
+          const rw = 10 + ((k * 7) % 10), rh = 8 + ((k * 5) % 9);
+          const rect = { x1: px - rw / 2, y1: py - rh / 2, x2: px + rw / 2, y2: py + rh / 2, px, py };
+          const drawRect = k % 2 === 0;
+          if (drawRect) { rects.push(rect); totalRects++; }
+          if (px < minX) minX = px; if (px > maxX) maxX = px;
+          if (py < minY) minY = py; if (py > maxY) maxY = py;
+
+          const rHit = hits(rect, qBox);
+          nodes[k].tx = px; nodes[k].ty = py;
+          nodes[k].tr = drawRect && rHit ? 2.6 : 1.3;
+          nodes[k].talpha = drawRect && rHit ? 0.96 : 0.34;
+          nodes[k].taccent = drawRect && rHit ? 1 : 0;
+        }
+        const mbr = { x1: minX - 9, y1: minY - 9, x2: maxX + 9, y2: maxY + 9 };
+        const hit = hits(mbr, qBox);
+        if (hit) visitedLeaves++;
+
+        roundRectPath(mbr.x1, mbr.y1, mbr.x2 - mbr.x1, mbr.y2 - mbr.y1, 5);
+        ctx.fillStyle = hit ? "rgba(217, 122, 84, 0.065)" : "transparent";
+        if (hit) ctx.fill();
+        ctx.strokeStyle = hit ? "rgba(217, 122, 84, 0.78)" : "rgba(255, 255, 255, 0.12)";
+        ctx.lineWidth = hit ? 1.3 : 1;
+        ctx.stroke();
+
+        rects.forEach((r) => {
+          const rHit = hit && hits(r, qBox);
+          if (rHit) matchedRects++;
+          ctx.strokeStyle = rHit ? "#efebe4" : "rgba(239, 235, 228, 0.16)";
+          ctx.lineWidth = rHit ? 1.1 : 0.8;
+          ctx.strokeRect(r.x1, r.y1, r.x2 - r.x1, r.y2 - r.y1);
+        });
+
+        ctx.fillStyle = hit ? "#e68c67" : "rgba(157, 149, 140, 0.45)";
+        ctx.fillText(`LHV:${c + clusterSize - 1}`, mbr.x1 + 4, mbr.y1 + 3);
+      }
+
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = draggingHilbert ? "#e68c67" : "rgba(239, 235, 228, 0.92)";
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(qx, qy, qw, qh);
+      ctx.restore();
+      ctx.fillStyle = draggingHilbert ? "#e68c67" : "rgba(239, 235, 228, 0.86)";
+      ctx.fillText("RANGE QUERY", qx + 3, qy - 12);
+
+      const prunedLeaves = totalLeaves - visitedLeaves;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(157, 149, 140, 0.84)";
+      ctx.fillText(
+        `LEAVES PRUNED: ${prunedLeaves}/${totalLeaves}  ·  MATCHED: ${matchedRects}/${totalRects} RECTS`,
+        w / 2,
+        h - 22
+      );
+    }
+
+    function drawNodes() {
+      const lerp = reducedMotion ? 1 : 0.14;
+      for (let i = 0; i < N; i++) {
+        const nd = nodes[i];
+        nd.x += (nd.tx - nd.x) * lerp;
+        nd.y += (nd.ty - nd.y) * lerp;
+        nd.r += (nd.tr - nd.r) * lerp;
+        nd.alpha += (nd.talpha - nd.alpha) * lerp;
+        nd.accent += (nd.taccent - nd.accent) * lerp;
+
+        const rCol = Math.round(239 + (217 - 239) * nd.accent);
+        const gCol = Math.round(235 + (122 - 235) * nd.accent);
+        const bCol = Math.round(228 + (84 - 228) * nd.accent);
+        ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${nd.alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(nd.x, nd.y, nd.r, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
     function loop(now) {
       const t = (now - start) / 1000;
-      const w = canvas.getBoundingClientRect().width;
-      const h = canvas.getBoundingClientRect().height;
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, cw, ch);
+      drawGrid(cw, ch);
 
-      if (mode === "ispline") drawISpline(w, h, t);
-      else if (mode === "hilbert") drawHilbert(w, h, t);
-      else drawEngine(w, h, t);
+      if (view === "ispline") renderISpline(cw, ch, t);
+      else if (view === "sgt") renderSGT(cw, ch, t);
+      else if (view === "yield") renderYield(cw, ch, t);
+      else if (view === "routing") renderRouting(cw, ch, t);
+      else if (view === "engine") renderEngine(cw, ch, t);
+      else if (view === "clickhouse") renderClickHouse(cw, ch, t);
+      else renderHilbert(cw, ch, t);
 
+      drawNodes();
       requestAnimationFrame(loop);
     }
 
     requestAnimationFrame(loop);
+
+    // Dynamically update/remove Open Source "open PR" badges via GitHub API
+    (async function syncPrBadges() {
+      const items = document.querySelectorAll(".oss-item[data-prs]");
+      for (const item of items) {
+        const badge = item.querySelector("[data-pr-badge]");
+        if (!badge) continue;
+        const refs = item.dataset.prs.split(",").map((s) => s.trim()).filter(Boolean);
+        let openCount = 0;
+        let resolved = 0;
+
+        await Promise.all(
+          refs.map(async (ref) => {
+            const [repo, num] = ref.split("#");
+            if (!repo || !num) return;
+            try {
+              const res = await fetch(`https://api.github.com/repos/${repo}/pulls/${num}`, {
+                headers: { Accept: "application/vnd.github+json" }
+              });
+              if (!res.ok) return;
+              const data = await res.json();
+              resolved++;
+              if (data.state === "open" && !data.merged) {
+                openCount++;
+              }
+            } catch (_) {
+              // Offline or rate-limited: leave fallback badge untouched
+            }
+          })
+        );
+
+        if (resolved === refs.length) {
+          if (openCount === 0) {
+            badge.remove();
+          } else {
+            badge.textContent = openCount === 1 ? "open PR" : "open PRs";
+          }
+        }
+      }
+    })();
   </script>
 </body>
 </html>
