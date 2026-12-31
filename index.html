@@ -1509,29 +1509,35 @@
 
         <article class="item" data-focus="yield" data-pillar="finance">
           <div class="item-head">
-            <span class="item-title">Treasury Yield–Coupon–Duration Rotation</span>
+            <a class="item-title" href="https://github.com/YuvrajDoshi01/reconstructing-yield-curve-hedging" target="_blank" rel="noopener noreferrer">
+              Treasury Yield–Coupon–Duration Rotation
+            </a>
             <span class="item-meta">empirical study</span>
-            <span class="item-metric">4.93 bp MAE</span>
+            <span class="item-metric">94.4% hedge eff.</span>
           </div>
           <p class="item-desc">
-            Joint 3-axis rotation and Huber-loss cubic spline fitting for descriptive US Treasury
-            curve reconstruction.
+            Audited US Treasury term-structure reconstruction using exact Act/Act ICMA bond math,
+            3-axis SO(3) rotation with a Huber-loss cubic polynomial, and causal futures hedging.
           </p>
           <div class="chips">
-            <span class="chip accent">3-Axis Rotation</span>
+            <span class="chip accent">SO(3) Rotation</span>
             <span class="chip">Huber Cubic</span>
-            <span class="chip">Python · SciPy</span>
+            <span class="chip">NSS · DV01</span>
           </div>
           <details class="method-notes">
             <summary>method notes</summary>
             <div class="notes-body">
-              Evaluated across <strong>58,637 observations</strong> (191 dates, Dec 2010–Oct 2026).
-              On the Oct 5, 2026 snapshot (353 bonds, 282/71 split), the optimized rotation cut the
-              robust Huber objective by <strong>11.41%</strong> (<code>0.1236</code> →
-              <code>0.1095</code>) and reached <strong>4.93 bp</strong> held-out yield MAE
-              (<code>7.02 bp</code> RMSE, 45.2% below the restricted rotation). Descriptive
-              reconstruction only — not yield forecasting.
-              <span class="notes-ref">Python · NumPy · SciPy · scikit-learn</span>
+              Evaluated across <strong>55,652 clean observations</strong> (190 month-end
+              <code>Mid Yld</code> snapshots, Dec 2010–Sep 2026; exact Act/Act ICMA durations with
+              <code>0</code> <code>Dur &gt; TTM</code> violations). On Sep 30, 2026 (333 bonds,
+              5-split avg), separated two 85.8°-orthogonal Huber minima: Mode A (<code>7.91 bp</code>
+              MAE; Fair in-plane PCA beats it at <code>7.20 bp</code>) vs. Mode B (<code>4.09 bp</code>
+              MAE, discards coupon). Against industry benchmarks, regularized NSS leads pricing
+              (<code>1.86 bp</code> CV MAE), causal 12m rolling-OLS futures DV01 cuts 2020 hedge
+              error from <code>6.73 → 3.01 bp</code> (<strong>94.35%</strong> pooled eff.), and
+              non-circular bond matching shows Maturity Matching beats Duration Matching on curve
+              twists/butterflies by <code>4.6–4.9×</code>.
+              <span class="notes-ref">NC State University · Python · NumPy · SciPy · scikit-learn</span>
             </div>
           </details>
         </article>
@@ -1892,7 +1898,7 @@
         cap: "01 // 3-AXIS YIELD ROTATION & HUBER CUBIC",
         hint: "DRAG TO ORBIT",
         cursor: "grab",
-        sub: "Standardized (duration, coupon, yield) · 4.93 bp held-out MAE"
+        sub: "Standardized (ModDur, coupon, yield) · Mode A 7.91 bp · Fair PCA 7.20 bp · NSS 1.86 bp"
       },
       routing: {
         pillar: "ml",
@@ -2956,7 +2962,7 @@
       ctx.beginPath();
       for (let i = 0; i <= 40; i++) {
         const u = (i / 40) * 2.8 - 1.4;
-        const v = -0.478 + 0.512 * u + 0.067 * u * u - 0.111 * u * u * u;
+        const v = -0.580 + 0.472 * u + 0.121 * u * u - 0.101 * u * u * u;
         const pt = proj(u, v, 0);
         if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
       }
@@ -2977,7 +2983,7 @@
 
       ctx.fillStyle = "rgba(182, 174, 165, 0.9)";
       ctx.textAlign = "center";
-      ctx.fillText("EULER (−9.19°, 42.97°, −178.29°)  ·  4.93 bp HELD-OUT MAE", w / 2, h * 0.88);
+      ctx.fillText("EULER (−7.86°, 42.82°, −179.20°)  ·  MODE A  ·  5.67 bp FIT / 7.91 bp OOS MAE", w / 2, h * 0.88);
     }
 
     function renderRouting(w, h, t) {
